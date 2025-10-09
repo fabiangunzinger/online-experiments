@@ -5,7 +5,7 @@ This section derives the [sampling variance](stats_foundations.md#sampling-distr
 
 ## Sampling variance
 
-My approach is based on @ding2023first but fills in a lot of steps that are skipped there in the hope that this step-by-step approach makes the logic more accessible.[^approach] The derivation uses intermediary results labeled *lemmas*; their derivations appear at the bottom of the page and are linked from inside the main derivation.
+My approach is based on @ding2023first but fills in a lot of steps that are skipped there in the hope that this step-by-step approach makes the logic more accessible.[^approach] The derivation uses intermediary results labeled *lemmas*; their derivations appear at the bottom of the page and are linked from inside the main derivation (some equality signs are hyperlinked).
 
 To keep the notation simpler, I omit explicit conditioning on $\mathbf{n}$ and $\mathbf{Y(w)}$, though the conditioning is implicit throughout. Throughout, I define the sample means of the [potential outcomes](setup.md) as
 $$
