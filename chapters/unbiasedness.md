@@ -96,8 +96,6 @@ In the context of our e-commerce app experiment, the non-interference part of SU
 
 Why is this important? We want to know what happened if we rolled out our change to all units compared to if we rolled it out to no units. To have any hope of estimating this we can't have treatment level's vary over time or depending on circumstances, but need them to be pinned down for each unit.
 
-<!-- SUTVA is a strong assumption and can be violated in a number of ways. If it holds, however, then we I'll discuss these, together with solutions, in @sec-threats-to-validity. If it holds, however, then we have: -->
-
 If SUTVA holds we have:
 
 $$
