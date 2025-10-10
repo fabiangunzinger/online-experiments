@@ -1,7 +1,7 @@
 
 # Variance {#sec-variance}
 
-This section derives the [sampling variance](stats_foundations.md#sampling-distribution) of our [difference-in-means estimator](experiments.md). Because we use a [design-based approach](experiment.md) to analyse our experiment, the simple sampling-based results do not apply and the derivation is considerably more involved. It's really extremely boring to follow! But, as with all derivations, following it at least once helps with understanding what's going on. 
+This section derives the [sampling variance](stats_foundations.md#sampling-distribution) of our [difference-in-means estimator](experiments.md). Because we use a [design-based approach](experiments.md) to analyse our experiment, the simple sampling-based results do not apply and the derivation is considerably more involved. It's really extremely boring to follow! But, as with all derivations, following it at least once helps with understanding what's going on. 
 
 ## Sampling variance
 
@@ -383,9 +383,6 @@ S^2_1 + S^2_0 - 2S_{0, 1}
 $$
 Rearranging gives the desired result.
 [↩️](#anchor-3)
-
-
-[^other]: The other main motivation was that I couldn't find a [step-by-step derivations of the sample size formula](sample_size.md).
 
 [^approach]: @imbens2015causal provide an alternative derivation in Appendix B of Chapter 6 that is fairly detailed but still skips a lot of steps that weren't immediately obvious to me, and they define a helper variable I don't find to help that much. I find the approach in @ding2023first more transparent. But the original source skips a lot of steps and is thus not very accessible.
 
