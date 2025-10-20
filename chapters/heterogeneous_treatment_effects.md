@@ -64,41 +64,7 @@ todo:
 
 ## Simpson's paradox
 
-todo:
-- What are the necessary and sufficient conditions for the paradox to occur (the test for us understanding this will be to be able to reproduce a simple example on the spot – as is done brilliantly in youtube video linked below)
-
-- Understand Wasserman's point that problem is imprecision in how we describe conditional statements with langauge
-
-- see ding2023 p.11 for graphical representation
-
-
-
-
-
-
-- Simpson's paradox basically happens due to a kind of omitted variable bias.
-
-- It can occus if pooling data overlooks a confounding driver of the data generation that affects the data in specific ways.
-
-- In particular, the underlying data needs to be such that:
-
-  1. Outcomes differ by the level of the confounding variable
-  2. The difference in outcome between these levels is larger than the differences in outcome within each level
-
-- This is very abstract -- I'm aiming to rewrite this over time.
-
-- The paradox has two classic manifestations: frequency Tables and correlations.
-
-- For frequency Tables, classic examples are listed on [Wikipedia](https://en.wikipedia.org/wiki/Simpson%27s_paradox#Examples). Notice that in all the examples, the difference in outcomes between levels of the confounder (departments, stone size, and year) is much larger than the differences between the groups of interest (men and women, treatments, batters) at any given level of the confounder.
-
-- For correlations, the below gif makes things very clear.
-
-![Pace~svwiki, CC BY-SA 4.0 <https://creativecommons.org/licenses/by-sa/4.0>, via Wikimedia Commons](../inputs/simpsons_paradox.gif)
-
-Useful resources
-- Excellent small example [https://www.youtube.com/watch?v=ebEkn-BiW5k](https://www.youtube.com/watch?v=ebEkn-BiW5k)
-- Relevant section in Wasserman's All of Statistics (where he points out that the key is really that language doesn't precisely express conditional statements)
-
+- See separate notes
 
 
 ## Resources

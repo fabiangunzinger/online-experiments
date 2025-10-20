@@ -10,7 +10,6 @@
 
   3. Average of decreading effect (novelty effect)
 
-
 ## Why care?
 
 - We want to make decisions for the long-run, not just for the experimentation window. Given the above, we might under or overestimate the actual effect of the treatment
@@ -61,27 +60,20 @@ Coverage:
 ### Run longer experiments
 
 Limitations:
-
 - Cost
 - Time
 - Cookie churn
 - Users start using multiple devices and may be exposed to both treatment groups
 - Family members start using account and distort effect
-
-
+- Survivorship bias (either due to non-random cookie churn or deliberate switching away from service due to poor user experience)
+- Side effects left-over from experiment in post period (e.g. users in treatment are prompted to add their home address, which they have still access to post experiment and which might improve their experience)
 ### Somewhat longer experiments
 
 - Run experiment for, say, 4 weeks instead of 2, and use only latter 2 weeks for analysis @gupta2019top
 
-
-### Modeling of long-term effect
-
-- Number of approaches, see @larsen2023statistical
-
-- hohnhold2015focusing: they predict long-term metric of interest (long-term revenue) based on short-term metrics (learned click-through rate, short-term revenue)
-
-
 ### Surrogacy
+
+- Based on athey2024surrogate
 
 - Kohavi on surrogates: https://www.linkedin.com/posts/ronnyk_abtest-experimentguide-surrogate-activity-7268755332112228352-4Qpe/?utm_source=share&utm_medium=member_desktop
 
@@ -100,123 +92,105 @@ Basic setup:
 
 - In $N_O$, we observe $(Y_i, S_i, X_i)$, where $Y_i$ is the long-term outcome of interest.
 
+- The combined sample is $N = N_O + N_E$, with $P_i \in \{O, E\}$ denoting the observational or experimental sample.
+
+- Potential outcomes:
+$$
+Y_i =
+\begin{cases}
+Y_i(0) & \text{if } W_i = 0 \\
+Y_i(1) & \text{if } W_i = 1
+\end{cases}
+\qquad
+S_i =
+\begin{cases}
+S_i(0) & \text{if } W_i = 0 \\
+S_i(1) & \text{if } W_i = 1
+\end{cases}
+$$
 - We are interested in the effect of $W_i$ on $Y_i$.
-
-- The key assumption is the surrogacy criterion, which specifies the relationship between $Y_i$ and $W_i$ given $S_i$.
-
-
-@athey2024surrogate:
 
 Critical assumptions:
 
-
-1. Unconfounded treatment assignment
-
+1. Unconfounded treatment assignment 
 $$
-Wi \ind Yi(0), Yi(1), Si(0), Si(1) \>|\> Xi, Pi = E,
+Wi \perp\!\!\!\perp Yi(0), Yi(1), Si(0), Si(1) \>|\> Xi, Pi = E,
 $$
+- Treatment assignment in the experiment is independent of potential long-term and surrogacy outcomes, conditional on covariates. 
 
-
-2. Surrogacy
-
-- Surrogacy (Prentice) criterion:
-
-(i)
+2. Surrogacy criterion
 $$
-W_i \ind Y_i \>|\> S_i, X_i, P_i = 1
+W_i \perp\!\!\!\perp Y_i \>|\> S_i, X_i, P_i = E
 $$
 
-(ii) ...
+- A surrogate is a post-treatment variable where conditioning on it makes the long-term outcome and treatment independent, implying that all effects of treatment on the long-term outcome go through surogates and covariates.
 
-- Surrogacy index
+2. Surrogates must be predictive of Y
+
+Surrogacy index
+$$
+μ(s,x,p) ≡ E[Yi|Si = s,Xi = x,Pi = p)]
+$$
+- The surrogate index is the conditional expectation of the primary outcome given the surrogate outcomes and the pre-treatment variables, conditional on the sample
+
+Surrogacy score
+$$
+ρ(s,x) ≡ pr(Wi = 1|Si = s,Xi = x,Pi = p).
+$$
+- The surrogate score is the conditional probability of having received the treatment given the value for the surrogate outcomes and the covariates in the experimental sample
+
+
+Procedure:
+
+1. Estimate the surrogacy index based on data from the observational sample, i.e. estimate
 
 $$
-μ(s,x,p) ≡ E[Yi|Si = s,Xi = x,Pi = p]
+E[Yi|Si = s,Xi = x,Pi = O)]
 $$
 
-
-- Surrogacy score
-
-$$
-ρ(s,x) ≡ pr(Wi = 1|Si = s,Xi = x,Pi = E).
-$$
-
-- How this is being used? The simplest case is the following:
-
-  1. Estimate the surrogacy index based on data from the observational sample, i.e. estimate
-
+- For instance, could use:
 $$
 Y_i = β_0 + β_S^T S_{it} + β_X^T X_i + ε_i
 $$
+- In practice, can use suitable ML model.
 
-2. Predict the surrogacy index for all units in the experimental sample
+
+2. Predict the surrogacy score for all units in the experimental sample
+$$
+E[Yi|Si = s,Xi = x,Pi = E)]
+$$
+- That is, plug in experiment data into estimated model from 1 to get estimated values of Y.
 
 3. Estimate the treatment effect surrogate index as
 
 $$
 \tau^O = \frac{1}{N_{E, T}}\sum_{i=1}^{N^E}\hat{Y_i}W_i - \frac{1}{N_{E, C}}\sum_{i=1}^{N^E}\hat{Y_i} (1 - W_i)
 $$
-
-
-
-@hohnhold2015focusing
-
-- hohnhold2015focusing quantify the trade-off between showing more adds, which increases revenue in the short-term, and those adds leading to add-blindness, which reduces click-through rate and, hence, revenue in the long-run. They first ran a long-term experiment where they did the following: AA test period to ensure comparability, AB test period with treatment seeing more adds, another AA test period with both groups seeing normal amount of adds to observe long-term effects. They found that click-through rate for treatment did go down in follow-up AA test, indicating learned behaviour that led to lower long-term revenue. With that data in hand, they then used a version of the surrogate approach, except that they only had one sample that contained $(W_i, Y_i, S_i, X_i)$, so they could directly predict $Y_i$ based on $S_i$, and then use that model to create primary metrics in future experiments. This is quite neat indeed! (Useful summary of approach in [this](https://towardsdatascience.com/what-we-can-learn-from-googles-long-term-ab-test-64e45b649cc4) article)
-
-Notes from paper directly:
-
-- User learning based on idea of Thorndike's Law: positive outcomes reinforce the behaviour that caused them, negative outcomes diminish the behaviour that caused them.
-
-- In OCEs: mainly novely (decreasing engagement after initial spike) and primacy effects (slowly increasing engagement after initial reservation)
-
-
-
-
-- Limitations of long-term experiments:
-
-  - Survivorship bias (either due to non-random cookie churn or deliberate switching away from service due to poor user experience)
-
-  - Side effects left-over from experiment in post period (e.g. users in treatment are prompted to add their home address, which they have still access to post experiment and which might improve their experience)
-
-
-- @larsen2023statistical point out that hohnhold2015focusing effectively uses a surrogate approach as described above, with $S_i$ being learned click-through rate and short-term revenue, and $Y_i$ being long-term revenue. While not explicitly stated, the surrogacy assumption is implicit in their approach.
-
-
+Example – @hohnhold2015focusing
+- @larsen2023statistical point out that hohnhold2015focusing effectively use a surrogate approach as described above, with $S_i$ being learned click-through rate and short-term revenue, and $Y_i$ being long-term revenue. While not explicitly stated, the surrogacy assumption is implicit in their approach.
+- Authors quantify the trade-off between showing more adds, which increases revenue in the short-term, and those adds leading to add-blindness, which reduces click-through rate and, hence, revenue in the long-run.
+- They first ran a long-term experiment where they did the following: 
+	- AA test period to ensure comparability
+	- AB test period with treatment seeing more adds
+	- Followed by another AA test period with both groups seeing normal amount of adds to observe long-term effects.
+- They found that click-through rate for treatment did go down in follow-up AA test, indicating learned behaviour that led to lower long-term revenue.
+- With that data in hand, they then used a version of the surrogate approach, except that they only had one sample that contained $(W_i, Y_i, S_i, X_i)$, so they could directly predict $Y_i$ based on $S_i$, and then use that model to create primary metrics in future experiments.
+- This is quite neat indeed! (Useful summary of approach in [this](https://towardsdatascience.com/what-we-can-learn-from-googles-long-term-ab-test-64e45b649cc4) article)
 
 Related articles to look into:
 - @imbens2024longterm
 - @vangoffrier2023estimating
 
 Application to OCEs:
-
 - @athey2024surrogate suggest building a library of possible $S_i$s and then find smallest set of surrogates that successfully matches the long-term outcome of interest.
 
+### Reweighing sample
 
+- One way to think of short-term vs long-term effects is the difference in user composition, with frequent users being oversampled in the short-term.
 
+- @larsen2023statistical discuss a few approaches (e.g. by Wang et al. 2019) 
 
-### Combining experimental and observational data
-
-@athey2020combining
-
-- Relies on having $W_i$ in observational data. We don't generally have that in OCEs, because treatment is either rolled out to everyone or no one.
-
-
-
-
-
-
-
-
-### Simple panel approach
-
-- A simple approach to estimate whether there are dynamic effects is to use panel data with a time dummy and test whether the time coefficients are decreasing or increasing
-
-- This only works if everyone enters at the same time, which is not the case in practice. Hence, need to account for the below
-
-
-### Dynamic treatment effects (relatively short-term)
-
-- Reweighing (Blundell, Deliveroo [approach]([this](https://drive.google.com/file/d/1h9WZFmf5moHc4XV_MwvT94_RG3CAhOTv/view)))
+- A similar approach is from Jack Blundell
 
   - Re-weight sample so as to keep relative proportion of types constant across time and treatment cell
 
@@ -243,6 +217,17 @@ Application to OCEs:
         3. Treatment entry is correlated with treatment effect (e.g. effect on top users is different)
 
 
+### Combining experimental and observational data
+
+@athey2020combining
+
+- Relies on having $W_i$ in observational data. We don't generally have that in OCEs, because treatment is either rolled out to everyone or no one.
+
+### Simple panel approach
+
+- A simple approach to estimate whether there are dynamic effects is to use panel data with a time dummy and test whether the time coefficients are decreasing or increasing
+
+- This only works if everyone enters at the same time, which is not the case in practice. Hence, need to account for the below
 
 
 

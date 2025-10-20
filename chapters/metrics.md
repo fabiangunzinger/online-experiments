@@ -202,7 +202,8 @@ Key:
 
 - Sensitive and timely: ensures we can detect a change in a timely manner (check that metric variance is low, and that we have historically observed change in the metric)
 
-- Trustworthy: is the metric reliable for what we want to measure (is data collection reliable? is it not gameable[^goodhartslaw]? change in metric is driven by chance in customer behaviour -- e.g. change in NPS could be driven by question appearing in a different place on website)
+- Trustworthy: is the metric reliable for what we want to measure (is data collection reliable? is it not gameable[^goodhartslaw]? change in metric is driven by chance in customer behaviour -- e.g. change in NPS could be driven by question appearing in a different place on website). Goodhart's law examples from Kohavi: https://www.linkedin.com/pulse/goodharts-law-examples-ron-kohavi-hlaac/
+
 
 - Interpretable and actionable: do we know what a change in the metric means? can we easily interpret it?
 

@@ -28,8 +28,6 @@ Matching both sides gives the harmonic mean as the effective sample size.
 
 
 
-
-
 ## Relative effects
 
 See zhou2023all, also Statsig docs
@@ -38,115 +36,7 @@ See zhou2023all, also Statsig docs
 
 See zhou2023all, hesterberg2024power
 
-## How to choose key parameters
 
-### MDE
-
-- What are you balancing here? The size of the effect you are able to identify and the time it takes to do it.
-
-- All else equal, the smaller a change you want to be able to detect, the longer it will take for the experiment to run because you need more sample size.
-
-- The relevant question to ask here is "what counts as a practically relevant change?"
-
-- To answer that, consider:
-
-  - Maturity of service (the more mature, the smaller a change can be expected)
-
-  - Size of service (the larger, the smaller a change still generates a lot of revenue)
-
-  - Cost of change that need ot be covered
-
-    - Cost of fully building out feature for launch (can be 0 when fully built out for experiment or high if we use painted door)
-
-    - Cost of maintaining new code (new code has higher bugs, may increase code complexity and maintenance)
-
-    - Other costs: e.g. does CPU utilization increase?
-
-
-### Significance level
-
-- What are you balancing here? The probabilities of making a type I and type II error.
-
-- The higher significance level, the less likely we are to implement useless features (to make a Type I error) but the more likely we are to no implement useful features (to make a Type II error).
-
-- Hence, gotta balance cost of implementing useless feature and cost of not implementing useful feature.
-
-- Things that play into this:
-
-  - How long will feature be in effect (less long lowers risk of implementing)?
-
-  - How widely will it be deployed (less widely lowers risk of implementing)?
-
-  - How many users will see it / where in the funnel is it (later in funnel lowers risk of implementation)
-
-- What to do in practice:
-
-    - Start from baseline values ($alpha = 0.05$)
-
-    - Adjust depending on balance of risks
-
-### Power
-
-- What are you balancing here? The risk of making a Type II error and the time you have to wait for your results.
-
-- All else equal, the higher a level or power you want, the longer you'll have to run the experiment to accumulate the requried sample size.
-
-- Factors to consider:
-
-  - How costly is it to not implement a useful feature.
-
-
-
-
-
-
-
-
-
-## How to increase power
-
-- for framing on how to increase power, Integrate larsen2023statistical section 2
-
-- Power can be increased trivially by lowering the significance level, which we often don't want to do, or by increasing sample size, which we're often trying to avoid.
-
-- Increase effect size
-
-  - Ensure that only users who are exposed to the change are in the data to avoid dilution of the effect
-
-- Optimally allocate variance proportions
-
-  - Usually equal for highest power
-
-  - Show why with many treatment variants, higher share in control is better
-
-- Reduce metric variance
-	- Choose metric with low variance
-		- Indicator variables
-		- Avoid count variables which have have increasing variance as experiment duration progresses
-	- Use variance reduction technique
-	- Trim outliers
-	- Only include triggered users
-
-- Use a one-sided test
-
-	Effect of one-sided testing on required sample size.
-	
-	In general:
-	$$
-	N =  \frac{(t_a + t_{1-\kappa})^2}{P(1-P)}\left(\frac{\sigma}{\delta}\right)^2
-	$$
-	
-	For $\alpha = 0.05$, we have $t_{\alpha}^{ts} = 1.96$ and $t_{\alpha}^{os} = 1.65$, while for $\kappa = 0.8$ we have $t_{1 - \kappa} = 0.84$. Hence:
-	$$
-	\frac{N^{os}}{N^{ts}} = \frac{ (1.64 + 0.84)^2}{(1.96 + 0.84)^2} = \frac{6.2}{7.84} = 0.79
-	$$
-	
-	Hence, for given levels of power and significance, a one-sided test requires about 21 percent fewer observations.
-	
-
-## Problems with low power
-
-- Truth inflation: underpowered studies only find a significant effect it the effect size is larger than the true effect size, leading to inflated claims of effect sizes.
 
 
 ## Power in online experiments

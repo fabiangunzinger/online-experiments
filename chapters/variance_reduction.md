@@ -1,17 +1,6 @@
 # Variance reduction
 
 
-From Gelman [blog](https://statmodeling.stat.columbia.edu/2024/11/18/5-different-reasons-why-its-important-to-include-a-pre-treatment-variable-when-designing-and-analyzing-a-randomized-experiment/):
-
-For general non-experimental settings, there are five reasons for including pre-treatment predictors:
-
-1. Adjust for bias in non-randomized design
-2. Adjust for random imbalances in randomized design (and for nonrandom imbalances because of imperfect randomization, dropout, etc.)
-3. Reduce the standard error of the estimated effect
-4. Check for imbalance and lack of overlap between treatment and control groups
-5. Generalizing to population with a different distribution of x.
-
-In online experiments, it's about 3 mainly. Only, though? This section focuses on 3.
 
 
 
@@ -32,6 +21,33 @@ However, in a typical experiment, all elements but the outcome metric variance, 
 - and the absolute minimum detectable effect, $\te$, ideally by business rationale.
 
 This makes reducing variance one of the main levers we have to reduce required sample size and thus increase experiemnt speed, which is the reason why it is such a key topic in the online experimentation literature.
+
+Context:
+
+From Gelman [blog](https://statmodeling.stat.columbia.edu/2024/11/18/5-different-reasons-why-its-important-to-include-a-pre-treatment-variable-when-designing-and-analyzing-a-randomized-experiment/):
+
+For general non-experimental settings, there are five reasons for including pre-treatment predictors:
+
+1. Adjust for bias in non-randomized design
+2. Adjust for random imbalances in randomized design (and for nonrandom imbalances because of imperfect randomization, dropout, etc.)
+3. Reduce the standard error of the estimated effect
+4. Check for imbalance and lack of overlap between treatment and control groups
+5. Generalizing to population with a different distribution of x.
+
+In online experiments, it's about 3 mainly. Only, though? This section focuses on 3.
+
+
+## Ways to reduce variance
+
+- Reduce metric variance
+	- Choose metric with low variance
+		- Indicator variables
+		- Avoid count variables which have have increasing variance as experiment duration progresses
+- Use variance reduction technique
+- Trim outliers
+- Reduce noise by averaging observations over time (see [David McKenzie - Beyond baseline and follow-up: The case for more T in experiments](https://drive.google.com/file/d/18-ucbI3H7tgOy5PuOw_pVAJMykQgFDmM/view))
+- Only include triggered users
+
 
 
 ## CUPED

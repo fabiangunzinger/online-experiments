@@ -14,6 +14,10 @@ book:
   # date: "2/12/2024"
   chapters:
     - index.md
+    - chapters/introduction.md
+    
+    # - part: chapters/statistics.md
+    # chapters:
     - chapters/setup.md
     - chapters/experiments.md
     - chapters/unbiasedness.md
@@ -21,47 +25,37 @@ book:
     - chapters/standard_error.md
     - chapters/hypothesis_testing.md
     - chapters/sample_size.md
-    
-    # - chapters/threats_to_validity.md
-    # - chapters/experiment_setup.md
-    # - chapters/stats_foundations.md
-    # - chapters/faqs.md
     - chapters/references.md
 
-
-    # - part: Introduction
-      # chapters:
-      # - chapters/introduction.md # For now, I discuss here larger questions such as why stats in business, and causal inference vs prediction.
-    # - part: chapters/statistics.md
-      # chapters:
-      # - chapters/hypothesis_testing.md
-      # - chapters/power_in_abtesting.md
-
     # - part: chapters/practice.md
+    # chapters:
+    - chapters/threats_to_validity.md
+    - chapters/further_notes_testing.md
+    - chapters/analysis.md
+    - chapters/culture.qmd
+    - chapters/experiment_configuration.md
+    - chapters/principles.qmd
+    - chapters/simpsons_paradox.md
+    - chapters/metrics.md
+    - chapters/good_experiments.md
+    - chapters/practical_issues.md    
+    - chapters/decision_making.md
+    - chapters/faqs.md
+
+    # - part: advanced_topics
     #   chapters:
+    - chapters/low_power.md
+    - chapters/variance_reduction.md
+    - chapters/triggered_analysis.md
 
-      # - chapters/analysis.md
-      # - chapters/culture.qmd
-      # - chapters/experiment_configuration.md
-      # - chapters/principles.qmd
-      # - chapters/triggered_analysis.md
-      # - chapters/simpsons_paradox.md
-      # - chapters/important_contepts.md
-      # - chapters/metrics.md
-
-      # - chapters/good_experiments.md
-
-      # - chapters/decision_making.qmd
-      # - chapters/threats_to_validity.md
-      # - chapters/practical_issues.qmd
-      # - chapters/variance_reduction.qmd
-      # - chapters/network_experiments.qmd
-      # - chapters/heterogeneous_treatment_effects.md
-      # - chapters/long_term_effects.md
-      # - chapters/triggered_analysis.md
-      # - chapters/sequential_testing.md
-      # - chapters/multiple_hypothesis_correction.qmd
-      # - chapters/multi_arm_bandits.md
+    - chapters/overlapping_experiments.md
+    - chapters/network_experiments.md
+    - chapters/heterogeneous_treatment_effects.md
+    - chapters/long_term_effects.md
+    - chapters/triggered_analysis.md
+    - chapters/sequential_testing.md
+    - chapters/multi_arm_bandits.md
+    - chapters/algorithm_testing.md 
 
     # - part: "Designs"
     #   chapters:
@@ -69,7 +63,7 @@ book:
 
     # - part: chapters/philosophy.md
     #   chapters: 
-    #   - chapters/limitations_criticism.md
+    - chapters/limitations_criticism.md
     #   - chapters/approaches_to_causal_inference.md
     #   - chapters/history.md
 
@@ -81,7 +75,9 @@ book:
 
     # - part: "Appendices"
     #   chapters:
-    #   - chapters/common_assumptions.md
+    - chapters/stats_foundations.md
+    - chapters/experiment_setup.md
+    - chapters/common_assumptions.md
 
 
     #   - chapters/outcomes_and_estimands.md
